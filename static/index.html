@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Water Potability Predictor</title>
+
+  <style>
+    :root {
+      --bg1: #e0f7ff;
+      --bg2: #d6f0ff;
+      --accent: #0ea5a4;
+      --accent-2: #0284c7;
+      --muted: #6b7280;
+      --card: #ffffff;
+      --glass: rgba(255, 255, 255, 0.6);
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 980px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.8));
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.08);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+    }
+
+    .hero {
+      padding: 40px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(2, 132, 199, 0.06), transparent 20%),
+        linear-gradient(180deg, rgba(14, 165, 164, 0.03), transparent);
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      color: #07343b;
+    }
+
+    p.lead {
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .wave {
+      width: 100%;
+      margin-top: 22px;
+      opacity: 0.9;
+    }
+
+    .form-area {
+      padding: 28px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      font-size: 13px;
+      color: #0b4860;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(7, 52, 59, 0.08);
+      background: var(--glass);
+      outline: none;
+    }
+
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+    }
+
+    .btn-clear {
+      background: transparent;
+      color: var(--accent-2);
+      border: 1px dashed rgba(2, 132, 199, 0.3);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .muted-small {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    @media (max-width:880px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <section class="hero">
+      <div class="brand">
+        <div class="logo">H2O</div>
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Project UTS • Pembelajaran Mesin</div>
+          <div style="font-size:12px;color:var(--muted)">Prediksi Potabilitas Air</div>
+        </div>
+      </div>
+
+      <h1>Prediksi Kelayakan Air Minum</h1>
+      <p class="lead">
+        Masukkan nilai parameter kualitas air untuk mengetahui apakah air tersebut layak dikonsumsi.
+      </p>
+
+      <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" style="height:80px">
+        <path d="M0,0 C150,100 350,0 600,60 C850,120 1050,20 1200,80 L1200,120 L0,120 Z" fill="rgba(2,132,199,0.06)" />
+      </svg>
+    </section>
+
+    <aside class="form-area">
+      <h2 style="margin:0 0 8px;color:#07343b">Input Parameter Air</h2>
+
+      <form id="predictForm">
+        <div class="form-grid">
+
+          <div>
+            <label>pH</label>
+            <input id="ph" type="number" step="0.01" value="7.0" />
+          </div>
+
+          <div>
+            <label>Hardness</label>
+            <input id="hardness" type="number" step="0.1" value="200" />
+          </div>
+
+          <div>
+            <label>Solids</label>
+            <input id="solids" type="number" step="1" value="5000" />
+          </div>
+
+          <div>
+            <label>Chloramines</label>
+            <input id="chloramines" type="number" step="0.01" value="7.0" />
+          </div>
+
+          <div>
+            <label>Sulfate</label>
+            <input id="sulfate" type="number" step="0.1" value="300" />
+          </div>
+
+          <div>
+            <label>Conductivity</label>
+            <input id="conductivity" type="number" step="1" value="400" />
+          </div>
+
+          <div>
+            <label>Organic Carbon</label>
+            <input id="organic" type="number" step="0.1" value="15" />
+          </div>
+
+          <div>
+            <label>Trihalomethanes</label>
+            <input id="trihalo" type="number" step="0.1" value="60" />
+          </div>
+
+          <div style="grid-column:1/-1">
+            <label>Turbidity</label>
+            <input id="turbidity" type="number" step="0.01" value="3.5" />
+          </div>
+
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btnPredict" class="btn-primary">🔮 Prediksi</button>
+          <button type="button" id="btnClear" class="btn-clear">✖ Clear</button>
+        </div>
+
+        <div id="resultBox" class="result" style="display:none;">
+          <div class="dot" id="resultDot"></div>
+          <div id="resultText"></div>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <script>
+    const API_URL = "/predict";
+
+    const btnPredict = document.getElementById('btnPredict');
+    const btnClear = document.getElementById('btnClear');
+    const resultBox = document.getElementById('resultBox');
+    const resultDot = document.getElementById('resultDot');
+    const resultText = document.getElementById('resultText');
+
+    function getFormData() {
+      return {
+        ph: parseFloat(document.getElementById('ph').value),
+        Hardness: parseFloat(document.getElementById('hardness').value),
+        Solids: parseFloat(document.getElementById('solids').value),
+        Chloramines: parseFloat(document.getElementById('chloramines').value),
+        Sulfate: parseFloat(document.getElementById('sulfate').value),
+        Conductivity: parseFloat(document.getElementById('conductivity').value),
+        Organic_carbon: parseFloat(document.getElementById('organic').value),
+        Trihalomethanes: parseFloat(document.getElementById('trihalo').value),
+        Turbidity: parseFloat(document.getElementById('turbidity').value)
+      };
+    }
+
+    btnPredict.addEventListener('click', async () => {
+      btnPredict.disabled = true;
+      btnPredict.textContent = "Memproses...";
+      resultBox.style.display = "flex";
+      resultDot.style.background = "lightgray";
+      resultText.textContent = "Menghubungi server...";
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(getFormData()),
+        });
+
+        const data = await resp.json();
+
+        if (data.prediction === 1) {
+          resultDot.style.background = "var(--success)";
+          resultText.textContent = "LAYAK MINUM";
+        } else {
+          resultDot.style.background = "var(--danger)";
+          resultText.textContent = "TIDAK LAYAK";
+        }
+
+      } catch (err) {
+        resultDot.style.background = "orange";
+        resultText.textContent = "Gagal: " + err.message;
+      }
+
+      btnPredict.disabled = false;
+      btnPredict.textContent = "🔮 Prediksi";
+    });
+
+    btnClear.addEventListener('click', () => {
+      document.querySelectorAll("input").forEach(i => i.value = "");
+      resultBox.style.display = "none";
+    });
+  </script>
+</body>
+
+</html>
